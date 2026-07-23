@@ -17,6 +17,6 @@ public class TokenExpiredException extends JWTVerificationException {
     }
 
     public Instant getExpiredOn() {
-        return expiredOn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

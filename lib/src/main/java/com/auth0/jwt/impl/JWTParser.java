@@ -16,11 +16,15 @@ import java.io.IOException;
  * {@link HeaderSerializer} and {@link PayloadSerializer}.
  */
 public class JWTParser implements JWTPartsParser {
+
     private static final ObjectMapper DEFAULT_OBJECT_MAPPER = createDefaultObjectMapper();
+
     private static final ObjectReader DEFAULT_PAYLOAD_READER = DEFAULT_OBJECT_MAPPER.readerFor(Payload.class);
+
     private static final ObjectReader DEFAULT_HEADER_READER = DEFAULT_OBJECT_MAPPER.readerFor(Header.class);
 
     private final ObjectReader payloadReader;
+
     private final ObjectReader headerReader;
 
     public JWTParser() {
@@ -30,55 +34,33 @@ public class JWTParser implements JWTPartsParser {
 
     JWTParser(ObjectMapper mapper) {
         addDeserializers(mapper);
-
         this.payloadReader = mapper.readerFor(Payload.class);
         this.headerReader = mapper.readerFor(Header.class);
     }
 
     @Override
     public Payload parsePayload(String json) throws JWTDecodeException {
-        if (json == null) {
-            throw decodeException();
-        }
-
-        try {
-            return payloadReader.readValue(json);
-        } catch (IOException e) {
-            throw decodeException(json);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Header parseHeader(String json) throws JWTDecodeException {
-        if (json == null) {
-            throw decodeException();
-        }
-
-        try {
-            return headerReader.readValue(json);
-        } catch (IOException e) {
-            throw decodeException(json);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void addDeserializers(ObjectMapper mapper) {
-        SimpleModule module = new SimpleModule();
-        module.addDeserializer(Payload.class, new PayloadDeserializer());
-        module.addDeserializer(Header.class, new HeaderDeserializer());
-        mapper.registerModule(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ObjectMapper getDefaultObjectMapper() {
-        return DEFAULT_OBJECT_MAPPER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ObjectMapper createDefaultObjectMapper() {
         ObjectMapper mapper = new ObjectMapper();
         mapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);
         mapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
-
         addDeserializers(mapper);
-
         return mapper;
     }
 

@@ -6,6 +6,7 @@ import com.auth0.jwt.interfaces.Claim;
  * This exception is thrown when the expected value is not found while verifying the Claims.
  */
 public class IncorrectClaimException extends InvalidClaimException {
+
     private final String claimName;
 
     private final Claim claimValue;
@@ -24,21 +25,11 @@ public class IncorrectClaimException extends InvalidClaimException {
         this.claimValue = claim;
     }
 
-    /**
-     * This method can be used to fetch the name for which the Claim verification failed.
-     *
-     * @return The claim name for which the verification failed.
-     */
     public String getClaimName() {
-        return claimName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method can be used to fetch the value for which the Claim verification failed.
-     *
-     * @return The value for which the verification failed
-     */
     public Claim getClaimValue() {
-        return claimValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

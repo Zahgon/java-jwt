@@ -7,7 +7,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
-
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.time.Instant;
@@ -22,6 +21,7 @@ import java.util.Map;
 class JsonNodeClaim implements Claim {
 
     private final ObjectCodec codec;
+
     private final JsonNode data;
 
     private JsonNodeClaim(JsonNode node, ObjectCodec codec) {
@@ -31,152 +31,80 @@ class JsonNodeClaim implements Claim {
 
     @Override
     public Boolean asBoolean() {
-        return isMissing() || isNull() || !data.isBoolean() ? null : data.asBoolean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer asInt() {
-        return isMissing() || isNull() || !data.isNumber() ? null : data.asInt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long asLong() {
-        return isMissing() || isNull() || !data.isNumber() ? null : data.asLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Double asDouble() {
-        return isMissing() || isNull() || !data.isNumber() ? null : data.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return isMissing() || isNull() || !data.isTextual() ? null : data.asText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date asDate() {
-        if (isMissing() || isNull() || !data.canConvertToLong()) {
-            return null;
-        }
-        long seconds = data.asLong();
-        return new Date(seconds * 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant asInstant() {
-        if (isMissing() || isNull() || !data.canConvertToLong()) {
-            return null;
-        }
-        long seconds = data.asLong();
-        return Instant.ofEpochSecond(seconds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> T[] asArray(Class<T> clazz) throws JWTDecodeException {
-        if (isMissing() || isNull() || !data.isArray()) {
-            return null;
-        }
-
-        T[] arr = (T[]) Array.newInstance(clazz, data.size());
-        for (int i = 0; i < data.size(); i++) {
-            try {
-                arr[i] = codec.treeToValue(data.get(i), clazz);
-            } catch (JsonProcessingException e) {
-                throw new JWTDecodeException("Couldn't map the Claim's array contents to " + clazz.getSimpleName(), e);
-            }
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<T> asList(Class<T> clazz) throws JWTDecodeException {
-        if (isMissing() || isNull() || !data.isArray()) {
-            return null;
-        }
-
-        List<T> list = new ArrayList<>();
-        for (int i = 0; i < data.size(); i++) {
-            try {
-                list.add(codec.treeToValue(data.get(i), clazz));
-            } catch (JsonProcessingException e) {
-                throw new JWTDecodeException("Couldn't map the Claim's array contents to " + clazz.getSimpleName(), e);
-            }
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> asMap() throws JWTDecodeException {
-        if (isMissing() || isNull() || !data.isObject()) {
-            return null;
-        }
-
-        TypeReference<Map<String, Object>> mapType = new TypeReference<Map<String, Object>>() {
-        };
-
-        try (JsonParser parser = codec.treeAsTokens(data)) {
-            return parser.readValueAs(mapType);
-        } catch (IOException e) {
-            throw new JWTDecodeException("Couldn't map the Claim value to Map", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T as(Class<T> clazz) throws JWTDecodeException {
-        try {
-            if (isMissing() || isNull()) {
-                return null;
-            }
-            return codec.treeToValue(data, clazz);
-        } catch (JsonProcessingException e) {
-            throw new JWTDecodeException("Couldn't map the Claim value to " + clazz.getSimpleName(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNull() {
-        return !isMissing() && data.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMissing() {
-        return data == null || data.isMissingNode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if (isMissing()) {
-            return "Missing claim";
-        } else if (isNull()) {
-            return "Null claim";
-        }
-        return data.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Helper method to extract a Claim from the given JsonNode tree.
-     *
-     * @param claimName the Claim to search for.
-     * @param tree      the JsonNode tree to search the Claim in.
-     * @param objectCodec the object codec in use for deserialization
-     * @return a valid non-null Claim.
-     */
     static Claim extractClaim(String claimName, Map<String, JsonNode> tree, ObjectCodec objectCodec) {
-        JsonNode node = tree.get(claimName);
-        return claimFromNode(node, objectCodec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Helper method to create a Claim representation from the given JsonNode.
-     *
-     * @param node the JsonNode to convert into a Claim.
-     * @param objectCodec the object codec in use for deserialization
-     * @return a valid Claim instance. If the node is null or missing, a NullClaim will be returned.
-     */
     static Claim claimFromNode(JsonNode node, ObjectCodec objectCodec) {
-        return new JsonNodeClaim(node, objectCodec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

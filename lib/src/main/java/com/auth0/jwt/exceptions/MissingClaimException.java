@@ -12,12 +12,7 @@ public class MissingClaimException extends InvalidClaimException {
         this.claimName = claimName;
     }
 
-    /**
-     * This method can be used to fetch the name for which the Claim is missing during the verification.
-     *
-     * @return The name of the Claim that doesn't exist.
-     */
     public String getClaimName() {
-        return claimName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

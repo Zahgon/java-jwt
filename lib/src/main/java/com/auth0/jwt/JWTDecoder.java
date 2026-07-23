@@ -6,7 +6,6 @@ import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.interfaces.Header;
 import com.auth0.jwt.interfaces.Payload;
-
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -26,7 +25,9 @@ final class JWTDecoder implements DecodedJWT, Serializable {
     private static final long serialVersionUID = 1873362438023312895L;
 
     private final String[] parts;
+
     private final Header header;
+
     private final Payload payload;
 
     JWTDecoder(String jwt) throws JWTDecodeException {
@@ -51,106 +52,106 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public String getAlgorithm() {
-        return header.getAlgorithm();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return header.getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return header.getContentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getKeyId() {
-        return header.getKeyId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Claim getHeaderClaim(String name) {
-        return header.getHeaderClaim(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIssuer() {
-        return payload.getIssuer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubject() {
-        return payload.getSubject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getAudience() {
-        return payload.getAudience();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getExpiresAt() {
-        return payload.getExpiresAt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getExpiresAtAsInstant() {
-        return payload.getExpiresAtAsInstant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getNotBefore() {
-        return payload.getNotBefore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getNotBeforeAsInstant() {
-        return  payload.getNotBeforeAsInstant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getIssuedAt() {
-        return payload.getIssuedAt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getIssuedAtAsInstant() {
-        return payload.getIssuedAtAsInstant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return payload.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Claim getClaim(String name) {
-        return payload.getClaim(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Claim> getClaims() {
-        return payload.getClaims();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHeader() {
-        return parts[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPayload() {
-        return parts[1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSignature() {
-        return parts[2];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getToken() {
-        return String.format("%s.%s.%s", parts[0], parts[1], parts[2]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

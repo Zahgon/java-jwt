@@ -1,7 +1,6 @@
 package com.auth0.jwt.interfaces;
 
 import com.auth0.jwt.JWTVerifier;
-
 import java.time.Instant;
 import java.util.Date;
 import java.util.function.BiPredicate;
@@ -13,15 +12,8 @@ import java.util.function.BiPredicate;
  */
 public interface Verification {
 
-    /**
-     * Verifies whether the JWT contains an Issuer ("iss") claim that equals to the value provided.
-     * This check is case-sensitive.
-     *
-     * @param issuer the required Issuer value.
-     * @return this same Verification instance.
-     */
     default Verification withIssuer(String issuer) {
-        return withIssuer(new String[]{issuer});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +51,7 @@ public interface Verification {
      * @return this same Verification instance.
      */
     Verification withAnyOfAudience(String... audience);
-    
+
     /**
      * Define the default window in seconds in which the Not Before, Issued At and Expires At Claims
      * will still be valid. Setting a specific leeway value on a given Claim will override this value for that Claim.
@@ -196,18 +188,8 @@ public interface Verification {
      */
     Verification withClaim(String name, Date value) throws IllegalArgumentException;
 
-    /**
-     * Verifies whether the claim is equal to the given Instant value.
-     * Note that date-time claims are serialized as seconds since the epoch;
-     * when verifying a date-time claim value, any time units more granular than seconds will not be considered.
-     *
-     * @param name  the Claim's name.
-     * @param value the Claim's value.
-     * @return this same Verification instance.
-     * @throws IllegalArgumentException if the name is {@code null}.
-     */
     default Verification withClaim(String name, Instant value) throws IllegalArgumentException {
-        return withClaim(name, value != null ? Date.from(value) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,8 +230,7 @@ public interface Verification {
      * @return this same Verification instance.
      * @throws IllegalArgumentException if the name is {@code null}.
      */
-
-    Verification withArrayClaim(String name, Long ... items) throws IllegalArgumentException;
+    Verification withArrayClaim(String name, Long... items) throws IllegalArgumentException;
 
     /**
      * Skip the Issued At ("iat") claim verification. By default, the verification is performed.

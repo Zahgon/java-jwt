@@ -38,13 +38,8 @@ public interface Payload {
      */
     Date getExpiresAt();
 
-    /**
-     * Get the value of the "exp" claim as an {@linkplain Instant}, or null if it's not available.
-     *
-     * @return the Expiration Time value or null.
-     */
     default Instant getExpiresAtAsInstant() {
-        return getExpiresAt() != null ? getExpiresAt().toInstant() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,13 +49,8 @@ public interface Payload {
      */
     Date getNotBefore();
 
-    /**
-     * Get the value of the "nbf" claim as an {@linkplain Instant}, or null if it's not available.
-     *
-     * @return the Not Before value or null.
-     */
     default Instant getNotBeforeAsInstant() {
-        return getNotBefore() != null ? getNotBefore().toInstant() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,13 +60,8 @@ public interface Payload {
      */
     Date getIssuedAt();
 
-    /**
-     * Get the value of the "iat" claim as an {@linkplain Instant}, or null if it's not available.
-     *
-     * @return the Issued At value or null.
-     */
     default Instant getIssuedAtAsInstant() {
-        return getIssuedAt() != null ? getIssuedAt().toInstant() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -7,7 +7,6 @@ import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.impl.ExpectedCheckHolder;
 import com.auth0.jwt.interfaces.Verification;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -24,8 +23,11 @@ import java.util.function.BiPredicate;
  * @see com.auth0.jwt.interfaces.JWTVerifier
  */
 public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
+
     private final Algorithm algorithm;
+
     final List<ExpectedCheckHolder> expectedChecks;
+
     private final JWTParser parser;
 
     JWTVerifier(Algorithm algorithm, List<ExpectedCheckHolder> expectedChecks) {
@@ -34,15 +36,8 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         this.parser = new JWTParser();
     }
 
-    /**
-     * Initialize a {@link Verification} instance using the given Algorithm.
-     *
-     * @param algorithm the Algorithm to use on the JWT verification.
-     * @return a {@link Verification} instance to configure.
-     * @throws IllegalArgumentException if the provided algorithm is null.
-     */
     static Verification init(Algorithm algorithm) throws IllegalArgumentException {
-        return new BaseVerification(algorithm);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,18 +48,23 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
      * {@link com.auth0.jwt.interfaces.JWTVerifier} which can be reused.
      */
     public static class BaseVerification implements Verification {
+
         private final Algorithm algorithm;
+
         private final List<ExpectedCheckHolder> expectedChecks;
+
         private long defaultLeeway;
+
         private final Map<String, Long> customLeeways;
+
         private boolean ignoreIssuedAt;
+
         private Clock clock;
 
         BaseVerification(Algorithm algorithm) throws IllegalArgumentException {
             if (algorithm == null) {
                 throw new IllegalArgumentException("The Algorithm cannot be null.");
             }
-
             this.algorithm = algorithm;
             this.expectedChecks = new ArrayList<>();
             this.customLeeways = new HashMap<>();
@@ -73,251 +73,146 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
 
         @Override
         public Verification withIssuer(String... issuer) {
-            List<String> value = isNullOrEmpty(issuer) ? null : Arrays.asList(issuer);
-            addCheck(RegisteredClaims.ISSUER, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
-                    return true;
-                }
-                if (value == null || !value.contains(claim.asString())) {
-                    throw new IncorrectClaimException(
-                            "The Claim 'iss' value doesn't match the required issuer.", RegisteredClaims.ISSUER, claim);
-                }
-                return true;
-            }));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withSubject(String subject) {
-            addCheck(RegisteredClaims.SUBJECT, (claim, decodedJWT) ->
-                    verifyNull(claim, subject) || subject.equals(claim.asString()));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withAudience(String... audience) {
-            List<String> value = isNullOrEmpty(audience) ? null : Arrays.asList(audience);
-            addCheck(RegisteredClaims.AUDIENCE, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
-                    return true;
-                }
-                if (!assertValidAudienceClaim(decodedJWT.getAudience(), value, true)) {
-                    throw new IncorrectClaimException("The Claim 'aud' value doesn't contain the required audience.",
-                            RegisteredClaims.AUDIENCE, claim);
-                }
-                return true;
-            }));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withAnyOfAudience(String... audience) {
-            List<String> value = isNullOrEmpty(audience) ? null : Arrays.asList(audience);
-            addCheck(RegisteredClaims.AUDIENCE, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
-                    return true;
-                }
-                if (!assertValidAudienceClaim(decodedJWT.getAudience(), value, false)) {
-                    throw new IncorrectClaimException("The Claim 'aud' value doesn't contain the required audience.",
-                            RegisteredClaims.AUDIENCE, claim);
-                }
-                return true;
-            }));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification acceptLeeway(long leeway) throws IllegalArgumentException {
-            assertPositive(leeway);
-            this.defaultLeeway = leeway;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification acceptExpiresAt(long leeway) throws IllegalArgumentException {
-            assertPositive(leeway);
-            customLeeways.put(RegisteredClaims.EXPIRES_AT, leeway);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification acceptNotBefore(long leeway) throws IllegalArgumentException {
-            assertPositive(leeway);
-            customLeeways.put(RegisteredClaims.NOT_BEFORE, leeway);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification acceptIssuedAt(long leeway) throws IllegalArgumentException {
-            assertPositive(leeway);
-            customLeeways.put(RegisteredClaims.ISSUED_AT, leeway);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification ignoreIssuedAt() {
-            this.ignoreIssuedAt = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withJWTId(String jwtId) {
-            addCheck(RegisteredClaims.JWT_ID, ((claim, decodedJWT) ->
-                    verifyNull(claim, jwtId) || jwtId.equals(claim.asString())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaimPresence(String name) throws IllegalArgumentException {
-            assertNonNull(name);
-            //since addCheck already checks presence, we just return true
-            withClaim(name, ((claim, decodedJWT) -> true));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withNullClaim(String name) throws IllegalArgumentException {
-            assertNonNull(name);
-            withClaim(name, ((claim, decodedJWT) -> claim.isNull()));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Boolean value) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
-                    || value.equals(claim.asBoolean())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Integer value) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
-                    || value.equals(claim.asInt())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Long value) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
-                    || value.equals(claim.asLong())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Double value) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
-                    || value.equals(claim.asDouble())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, String value) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
-                    || value.equals(claim.asString())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Date value) throws IllegalArgumentException {
-            return withClaim(name, value != null ? value.toInstant() : null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withClaim(String name, Instant value) throws IllegalArgumentException {
-            assertNonNull(name);
-            // Since date-time claims are serialized as epoch seconds,
-            // we need to compare them with only seconds-granularity
-            addCheck(name,
-                    ((claim, decodedJWT) -> verifyNull(claim, value)
-                            || value.truncatedTo(ChronoUnit.SECONDS).equals(claim.asInstant())));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public Verification withClaim(String name, BiPredicate<Claim, DecodedJWT> predicate)
-                throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, predicate)
-                    || predicate.test(claim, decodedJWT)));
-            return this;
+        public Verification withClaim(String name, BiPredicate<Claim, DecodedJWT> predicate) throws IllegalArgumentException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withArrayClaim(String name, String... items) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
-                    || assertValidCollectionClaim(claim, items)));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withArrayClaim(String name, Integer... items) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
-                    || assertValidCollectionClaim(claim, items)));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Verification withArrayClaim(String name, Long... items) throws IllegalArgumentException {
-            assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
-                    || assertValidCollectionClaim(claim, items)));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public JWTVerifier build() {
-            return this.build(Clock.systemUTC());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new and reusable instance of the JWTVerifier with the configuration already provided.
-         * ONLY FOR TEST PURPOSES.
-         *
-         * @param clock the instance that will handle the current time.
-         * @return a new JWTVerifier instance with a custom {@link java.time.Clock}
-         */
         public JWTVerifier build(Clock clock) {
-            this.clock = clock;
-            addMandatoryClaimChecks();
-            return new JWTVerifier(algorithm, expectedChecks);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Fetches the Leeway set for claim or returns the {@link BaseVerification#defaultLeeway}.
-         *
-         * @param name Claim for which leeway is fetched
-         * @return Leeway value set for the claim
-         */
         public long getLeewayFor(String name) {
-            return customLeeways.getOrDefault(name, defaultLeeway);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void addMandatoryClaimChecks() {
             long expiresAtLeeway = getLeewayFor(RegisteredClaims.EXPIRES_AT);
             long notBeforeLeeway = getLeewayFor(RegisteredClaims.NOT_BEFORE);
             long issuedAtLeeway = getLeewayFor(RegisteredClaims.ISSUED_AT);
-
-            expectedChecks.add(constructExpectedCheck(RegisteredClaims.EXPIRES_AT, (claim, decodedJWT) ->
-                    assertValidInstantClaim(RegisteredClaims.EXPIRES_AT, claim, expiresAtLeeway, true)));
-            expectedChecks.add(constructExpectedCheck(RegisteredClaims.NOT_BEFORE, (claim, decodedJWT) ->
-                    assertValidInstantClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway, false)));
+            expectedChecks.add(constructExpectedCheck(RegisteredClaims.EXPIRES_AT, (claim, decodedJWT) -> assertValidInstantClaim(RegisteredClaims.EXPIRES_AT, claim, expiresAtLeeway, true)));
+            expectedChecks.add(constructExpectedCheck(RegisteredClaims.NOT_BEFORE, (claim, decodedJWT) -> assertValidInstantClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway, false)));
             if (!ignoreIssuedAt) {
-                expectedChecks.add(constructExpectedCheck(RegisteredClaims.ISSUED_AT, (claim, decodedJWT) ->
-                        assertValidInstantClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway, false)));
+                expectedChecks.add(constructExpectedCheck(RegisteredClaims.ISSUED_AT, (claim, decodedJWT) -> assertValidInstantClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway, false)));
             }
         }
 
         private boolean assertValidCollectionClaim(Claim claim, Object[] expectedClaimValue) {
             List<Object> claimArr;
             Object[] claimAsObject = claim.as(Object[].class);
-
             // Jackson uses 'natural' mapping which uses Integer if value fits in 32 bits.
             if (expectedClaimValue instanceof Long[]) {
                 // convert Integers to Longs for comparison with equals
@@ -348,8 +243,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             } else {
                 isValid = assertInstantIsLessThanOrEqualToNow(claimVal, leeway, now);
                 if (!isValid) {
-                    throw new IncorrectClaimException(
-                            String.format("The Token can't be used before %s.", claimVal), claimName, claim);
+                    throw new IncorrectClaimException(String.format("The Token can't be used before %s.", claimVal), claimName, claim);
                 }
             }
             return true;
@@ -363,15 +257,10 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             return !(claimVal != null && now.plus(Duration.ofSeconds(leeway)).isBefore(claimVal));
         }
 
-        private boolean assertValidAudienceClaim(
-                List<String> actualAudience,
-                List<String> expectedAudience,
-                boolean shouldContainAll
-        ) {
+        private boolean assertValidAudienceClaim(List<String> actualAudience, List<String> expectedAudience, boolean shouldContainAll) {
             if (actualAudience == null || expectedAudience == null) {
                 return false;
             }
-
             if (shouldContainAll) {
                 return actualAudience.containsAll(expectedAudience);
             } else {
@@ -402,14 +291,15 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
 
         private ExpectedCheckHolder constructExpectedCheck(String claimName, BiPredicate<Claim, DecodedJWT> check) {
             return new ExpectedCheckHolder() {
+
                 @Override
                 public String getClaimName() {
-                    return claimName;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean verify(Claim claim, DecodedJWT decodedJWT) {
-                    return check.test(claim, decodedJWT);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         }
@@ -433,67 +323,30 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         }
     }
 
-
-    /**
-     * Perform the verification against the given Token, using any previous configured options.
-     *
-     * @param token to verify.
-     * @return a verified and decoded JWT.
-     * @throws AlgorithmMismatchException     if the algorithm stated in the token's header is not equal to
-     *                                        the one defined in the {@link JWTVerifier}.
-     * @throws SignatureVerificationException if the signature is invalid.
-     * @throws TokenExpiredException          if the token has expired.
-     * @throws MissingClaimException          if a claim to be verified is missing.
-     * @throws IncorrectClaimException        if a claim contained a different value than the expected one.
-     */
     @Override
     public DecodedJWT verify(String token) throws JWTVerificationException {
-        DecodedJWT jwt = new JWTDecoder(parser, token);
-        return verify(jwt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Perform the verification against the given decoded JWT, using any previous configured options.
-     *
-     * @param jwt to verify.
-     * @return a verified and decoded JWT.
-     * @throws AlgorithmMismatchException     if the algorithm stated in the token's header is not equal to
-     *                                        the one defined in the {@link JWTVerifier}.
-     * @throws SignatureVerificationException if the signature is invalid.
-     * @throws TokenExpiredException          if the token has expired.
-     * @throws MissingClaimException          if a claim to be verified is missing.
-     * @throws IncorrectClaimException        if a claim contained a different value than the expected one.
-     */
     @Override
     public DecodedJWT verify(DecodedJWT jwt) throws JWTVerificationException {
-        verifyAlgorithm(jwt, algorithm);
-        algorithm.verify(jwt);
-        verifyClaims(jwt, expectedChecks);
-        return jwt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void verifyAlgorithm(DecodedJWT jwt, Algorithm expectedAlgorithm) throws AlgorithmMismatchException {
         if (!expectedAlgorithm.getName().equals(jwt.getAlgorithm())) {
-            throw new AlgorithmMismatchException(
-                    "The provided Algorithm doesn't match the one defined in the JWT's Header.");
+            throw new AlgorithmMismatchException("The provided Algorithm doesn't match the one defined in the JWT's Header.");
         }
     }
 
-    private void verifyClaims(DecodedJWT jwt, List<ExpectedCheckHolder> expectedChecks)
-            throws TokenExpiredException, InvalidClaimException {
+    private void verifyClaims(DecodedJWT jwt, List<ExpectedCheckHolder> expectedChecks) throws TokenExpiredException, InvalidClaimException {
         for (ExpectedCheckHolder expectedCheck : expectedChecks) {
             boolean isValid;
             String claimName = expectedCheck.getClaimName();
             Claim claim = jwt.getClaim(claimName);
-
             isValid = expectedCheck.verify(claim, jwt);
-
             if (!isValid) {
-                throw new IncorrectClaimException(
-                        String.format("The Claim '%s' value doesn't match the required one.", claimName),
-                        claimName,
-                        claim
-                );
+                throw new IncorrectClaimException(String.format("The Claim '%s' value doesn't match the required one.", claimName), claimName, claim);
             }
         }
     }

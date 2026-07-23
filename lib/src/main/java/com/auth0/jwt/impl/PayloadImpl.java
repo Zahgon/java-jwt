@@ -4,7 +4,6 @@ import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.Payload;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.databind.JsonNode;
-
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.Collections;
@@ -12,7 +11,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static com.auth0.jwt.impl.JsonNodeClaim.extractClaim;
 
 /**
@@ -27,26 +25,24 @@ class PayloadImpl implements Payload, Serializable {
     private static final long serialVersionUID = 1659021498824562311L;
 
     private final String issuer;
+
     private final String subject;
+
     private final List<String> audience;
+
     private final Instant expiresAt;
+
     private final Instant notBefore;
+
     private final Instant issuedAt;
+
     private final String jwtId;
+
     private final Map<String, JsonNode> tree;
+
     private final ObjectCodec objectCodec;
 
-    PayloadImpl(
-            String issuer,
-            String subject,
-            List<String> audience,
-            Instant expiresAt,
-            Instant notBefore,
-            Instant issuedAt,
-            String jwtId,
-            Map<String, JsonNode> tree,
-            ObjectCodec objectCodec
-    ) {
+    PayloadImpl(String issuer, String subject, List<String> audience, Instant expiresAt, Instant notBefore, Instant issuedAt, String jwtId, Map<String, JsonNode> tree, ObjectCodec objectCodec) {
         this.issuer = issuer;
         this.subject = subject;
         this.audience = audience != null ? Collections.unmodifiableList(audience) : null;
@@ -59,71 +55,66 @@ class PayloadImpl implements Payload, Serializable {
     }
 
     Map<String, JsonNode> getTree() {
-        return tree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIssuer() {
-        return issuer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubject() {
-        return subject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getAudience() {
-        return audience;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getExpiresAt() {
-        return (expiresAt != null) ? Date.from(expiresAt) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Instant getExpiresAtAsInstant() {
-        return expiresAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getIssuedAt() {
-        return (issuedAt != null) ? Date.from(issuedAt) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getIssuedAtAsInstant() {
-        return issuedAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getNotBefore() {
-        return (notBefore != null) ? Date.from(notBefore) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getNotBeforeAsInstant() {
-        return notBefore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return jwtId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Claim getClaim(String name) {
-        return extractClaim(name, tree, objectCodec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Claim> getClaims() {
-        Map<String, Claim> claims = new HashMap<>(tree.size() * 2);
-        for (String name : tree.keySet()) {
-            claims.put(name, extractClaim(name, tree, objectCodec));
-        }
-        return Collections.unmodifiableMap(claims);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

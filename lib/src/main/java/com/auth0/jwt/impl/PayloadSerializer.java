@@ -2,7 +2,6 @@ package com.auth0.jwt.impl;
 
 import com.auth0.jwt.RegisteredClaims;
 import com.fasterxml.jackson.core.JsonGenerator;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,17 +16,14 @@ import java.util.Map;
  * @see com.auth0.jwt.JWTCreator
  */
 public class PayloadSerializer extends ClaimsSerializer<PayloadClaimsHolder> {
+
     public PayloadSerializer() {
         super(PayloadClaimsHolder.class);
     }
 
     @Override
     protected void writeClaim(Map.Entry<String, Object> entry, JsonGenerator gen) throws IOException {
-        if (RegisteredClaims.AUDIENCE.equals(entry.getKey())) {
-            writeAudience(gen, entry);
-        } else {
-            super.writeClaim(entry, gen);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

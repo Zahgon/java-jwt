@@ -13,24 +13,16 @@ class NoneAlgorithm extends Algorithm {
 
     @Override
     public void verify(DecodedJWT jwt) throws SignatureVerificationException {
-        try {
-            byte[] signatureBytes = Base64.getUrlDecoder().decode(jwt.getSignature());
-
-            if (signatureBytes.length > 0) {
-                throw new SignatureVerificationException(this);
-            }
-        } catch (IllegalArgumentException e) {
-            throw new SignatureVerificationException(this, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] sign(byte[] headerBytes, byte[] payloadBytes) throws SignatureGenerationException {
-        return new byte[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] sign(byte[] contentBytes) throws SignatureGenerationException {
-        return new byte[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
